@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#174638">
+<title>Daily Health Tracker</title>
+<style>
+:root{--green:#174638;--green2:#2e765b;--bg:#f5f7f3;--card:#fff;--ink:#1d2923;--muted:#6b776f;--line:#e3e9e3;--soft:#eaf3ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.wrap{max-width:680px;margin:auto;padding:20px 14px 44px}.head{background:var(--green);color:white;border-radius:20px;padding:22px}.head small{opacity:.8;letter-spacing:.1em;text-transform:uppercase;font-weight:700}.head h1{margin:5px 0;font-size:30px}.head p{margin:0;color:#d8e8df}.date-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}.date-row input{background:#fff;color:var(--ink);border:0;border-radius:9px;padding:9px;font:inherit}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:22px;color:var(--green)}.card{margin-top:12px}.card h2{font-size:17px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}.check{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.check:first-of-type{border-top:0}.check input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--green2);flex-shrink:0}.check span{flex:1}.check em{display:block;color:var(--muted);font-size:12px;font-style:normal}.water{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.water button,.btn{border:0;border-radius:9px;padding:9px 13px;background:var(--soft);color:var(--green);font:inherit;font-weight:700;cursor:pointer}.water strong{font-size:21px;color:var(--green);min-width:55px}.fieldrow{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.field{display:grid;gap:4px}.field label{font-size:12px;color:var(--muted)}.field input{width:130px;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit}.primary{background:var(--green);color:white}.progress{height:9px;background:#e8eee9;border-radius:20px;overflow:hidden;margin-top:10px}.progress div{height:100%;background:#4e916e;width:0;transition:width .2s}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.history{width:100%;border-collapse:collapse;font-size:13px}.history th,.history td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line)}.history th{color:var(--muted);font-weight:600}.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}.toast{font-size:12px;color:var(--green);min-height:18px;margin-top:7px}
+@media(max-width:430px){.summary{grid-template-columns:1fr 1fr 1fr}.head h1{font-size:26px}.stat{padding:10px}.stat strong{font-size:19px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head">
+  <small>One day at a time</small>
+  <h1>Daily Health Tracker</h1>
+  <p>Build consistent habits. Tick off what you complete today.</p>
+  <div class="date-row"><label for="day">Tracking date</label><input id="day" type="date"></div>
+</header>
+
+<section class="summary">
+  <div class="stat"><small>Habits done</small><strong id="done">0 / 8</strong></div>
+  <div class="stat"><small>Water</small><strong id="waterStat">0 / 8</strong></div>
+  <div class="stat"><small>Weight goal</small><strong>92 kg</strong></div>
+</section>
+
+<section class="card">
+  <h2>Today's meals</h2>
+  <p class="muted">Tick each meal when you've had it. Keep meals regular; don't skip dinner.</p>
+  <label class="check"><input type="checkbox" data-key="breakfast"><span><b>Breakfast</b><em>Poha, upma, besan chilla or paneer sandwich</em></span></label>
+  <label class="check"><input type="checkbox" data-key="lunch"><span><b>Lunch</b><em>Roti + dal + sabzi + salad / curd</em></span></label>
+  <label class="check"><input type="checkbox" data-key="snack"><span><b>Evening snack</b><em>Fruit, roasted chana, sprouts or milk</em></span></label>
+  <label class="check"><input type="checkbox" data-key="dinner"><span><b>Dinner</b><em>Dal, paneer or soy + roti / rice + vegetables</em></span></label>
+</section>
+
+<section class="card">
+  <h2>Daily habits</h2>
+  <label class="check"><input type="checkbox" data-key="protein"><span><b>Protein with main meals</b><em>Dal, curd, paneer, milk, soy or chana</em></span></label>
+  <label class="check"><input type="checkbox" data-key="fruitveg"><span><b>Fruit and vegetables</b><em>Include a variety through the day</em></span></label>
+  <label class="check"><input type="checkbox" data-key="movement"><span><b>Movement / walk</b><em>Only when fully recovered and cleared to resume activity</em></span></label>
+  <label class="check"><input type="checkbox" data-key="sleep"><span><b>Good sleep routine</b><em>Aim for 7–9 hours</em></span></label>
+</section>
+
+<section class="card">
+  <h2>Water tracker</h2>
+  <p class="muted">One glass = about 250 ml. Adjust fluid intake to your needs and medical advice.</p>
+  <div class="water"><button id="minus" aria-label="Remove one glass">−</button><strong id="waterCount">0</strong><span>glasses</span><button id="plus" aria-label="Add one glass">+ Add glass</button><span class="muted" id="waterMl">0 ml</span></div>
+  <div class="progress"><div id="waterBar"></div></div>
+</section>
+
+<section class="card">
+  <h2>Weight check-in</h2>
+  <p class="muted">Weigh under similar conditions, ideally in the morning. Daily weigh-ins are optional; weekly trends matter more.</p>
+  <div class="fieldrow">
+    <div class="field"><label for="weight">Weight today (kg)</label><input id="weight" type="number" min="30" max="300" step=".1" placeholder="e.g. 101.5"></div>
+    <button class="btn primary" id="saveWeight">Save weight</button>
+  </div>
+  <div class="toast" id="message" aria-live="polite"></div>
+  <div class="progress"><div id="goalBar"></div></div>
+  <p class="muted" id="goalText">Starting weight: 102 kg · Target: 92 kg</p>
+</section>
+
+<section class="card">
+  <h2>Recent weigh-ins</h2>
+  <div id="historyWrap" class="muted">No weigh-ins saved yet.</div>
+  <div class="actions"><button class="btn" id="export">Export my data</button><button class="btn" id="reset">Reset this date</button></div>
+</section>
+<p class="foot">Your tracker data is saved locally in this browser on this device. It is not sent to a server.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const day=$('day'), boxes=[...document.querySelectorAll('input[type=checkbox][data-key]')];
+const today=new Date();const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+day.value=localDate;
+let water=0, history=JSON.parse(localStorage.getItem('dailyTrackerWeights')||'{}');
+function key(){return 'dailyTracker_'+day.value}
+function load(){
+ const data=JSON.parse(localStorage.getItem(key())||'{}');
+ boxes.forEach(b=>b.checked=!!data[b.dataset.key]);
+ water=Math.max(0,Math.min(20,Number(data.water)||0));
+ $('weight').value=data.weight||'';
+ render();
+}
+function saveDay(){
+ const data={};boxes.forEach(b=>data[b.dataset.key]=b.checked);data.water=water;data.weight=$('weight').value;
+ localStorage.setItem(key(),JSON.stringify(data));render();
+}
+function render(){
+ const count=boxes.filter(b=>b.checked).length;
+ $('done').textContent=count+' / 8';
+ $('waterCount').textContent=water;$('waterStat').textContent=water+' / 8';
+ $('waterMl').textContent=(water*250)+' ml';$('waterBar').style.width=Math.min(100,water/8*100)+'%';
+ const w=Number($('weight').value);
+ if(w>0){const lost=Math.max(0,Math.min(10,102-w));$('goalBar').style.width=(lost*10)+'%';$('goalText').textContent=lost.toFixed(1)+' kg lost toward 10 kg goal · '+Math.max(0,w-92).toFixed(1)+' kg to target';}
+ else{$('goalBar').style.width='0%';$('goalText').textContent='Starting weight: 102 kg · Target: 92 kg';}
+ renderHistory();
+}
+boxes.forEach(b=>b.addEventListener('change',saveDay));
+day.addEventListener('change',load);
+$('plus').addEventListener('click',()=>{water=Math.min(20,water+1);saveDay()});
+$('minus').addEventListener('click',()=>{water=Math.max(0,water-1);saveDay()});
+$('weight').addEventListener('change',saveDay);
+$('saveWeight').addEventListener('click',()=>{
+ const w=Number($('weight').value);if(!w||w<30||w>300){$('message').textContent='Enter a valid weight in kg.';return;}
+ history[day.value]=w;localStorage.setItem('dailyTrackerWeights',JSON.stringify(history));saveDay();$('message').textContent='Weight saved for '+day.value+'.';
+});
+function renderHistory(){
+ const entries=Object.entries(history).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,7);
+ if(!entries.length){$('historyWrap').textContent='No weigh-ins saved yet.';return;}
+ const table=document.createElement('table');table.className='history';table.innerHTML='<thead><tr><th>Date</th><th>Weight</th></tr></thead>';
+ const body=document.createElement('tbody');entries.forEach(([date,w])=>{const tr=document.createElement('tr');const td1=document.createElement('td'),td2=document.createElement('td');td1.textContent=date;td2.textContent=w+' kg';tr.append(td1,td2);body.append(tr)});table.append(body);$('historyWrap').replaceChildren(table);
+}
+$('reset').addEventListener('click',()=>{if(!confirm('Clear checkmarks, water and weight for this date?'))return;localStorage.removeItem(key());load();$('message').textContent='This date has been reset.';});
+$('export').addEventListener('click',()=>{
+ const payload={dailyEntries:{},weighIns:history};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('dailyTracker_'))payload.dailyEntries[k.slice(13)]=JSON.parse(localStorage.getItem(k));}
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-health-tracker-data.json';a.click();URL.revokeObjectURL(a.href);
+});
+load();
+</script>
+</body>
+</html>
